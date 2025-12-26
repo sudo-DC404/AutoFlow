@@ -1,0 +1,39 @@
+{
+  "version": "2.0",
+  "exported_at": "2025-12-26T09:00:00",
+  "automations": [
+    {
+      "name": "Service Health Monitor",
+      "description": "Check service health every 5 minutes and alert on Discord",
+      "trigger_type": "schedule",
+      "trigger_config": {
+        "cron": "*/5 * * * *"
+      },
+      "actions": [
+        {
+          "type": "http",
+          "config": {
+            "url": "https://api.example.com/health",
+            "method": "GET"
+          }
+        },
+        {
+          "type": "webhook",
+          "config": {
+            "url": "https://discord.com/api/webhooks/YOUR_WEBHOOK_ID/YOUR_WEBHOOK_TOKEN",
+            "platform": "discord",
+            "message": "✅ Service health check at ${time}: ${last_output}"
+          }
+        }
+      ],
+      "conditions": {
+        "type": "on_success"
+      },
+      "retry_config": {
+        "max_retries": 3,
+        "delay": 10
+      },
+      "enabled": 1
+    }
+  ]
+}

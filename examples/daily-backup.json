@@ -1,0 +1,35 @@
+{
+  "version": "2.0",
+  "exported_at": "2025-12-26T09:00:00",
+  "automations": [
+    {
+      "name": "Daily Backup",
+      "description": "Backup important files daily at 2 AM with date-stamped archives",
+      "trigger_type": "schedule",
+      "trigger_config": {
+        "cron": "0 2 * * *"
+      },
+      "actions": [
+        {
+          "type": "shell",
+          "config": {
+            "command": "tar -czf /backup/backup-${date}.tar.gz /home/${user}/important"
+          }
+        },
+        {
+          "type": "notification",
+          "config": {
+            "title": "Backup Complete",
+            "message": "Daily backup completed at ${time} - backup-${date}.tar.gz"
+          }
+        }
+      ],
+      "conditions": null,
+      "retry_config": {
+        "max_retries": 2,
+        "delay": 60
+      },
+      "enabled": 1
+    }
+  ]
+}

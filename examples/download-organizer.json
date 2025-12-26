@@ -1,0 +1,43 @@
+{
+  "version": "2.0",
+  "exported_at": "2025-12-26T09:00:00",
+  "automations": [
+    {
+      "name": "Download Organizer",
+      "description": "Auto-organize downloads by file type when new files are created",
+      "trigger_type": "file",
+      "trigger_config": {
+        "path": "/home/user/Downloads",
+        "event_type": "created",
+        "pattern": "*",
+        "recursive": false
+      },
+      "actions": [
+        {
+          "type": "shell",
+          "config": {
+            "command": "mkdir -p ~/Downloads/sorted/${file_ext}"
+          }
+        },
+        {
+          "type": "file",
+          "config": {
+            "operation": "move",
+            "source": "${file_path}",
+            "destination": "~/Downloads/sorted/${file_ext}/${file_name}"
+          }
+        },
+        {
+          "type": "notification",
+          "config": {
+            "title": "File Organized",
+            "message": "Moved ${file_name} to ${file_ext} folder"
+          }
+        }
+      ],
+      "conditions": null,
+      "retry_config": null,
+      "enabled": 1
+    }
+  ]
+}
